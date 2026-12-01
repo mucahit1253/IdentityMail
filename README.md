@@ -66,11 +66,19 @@ ASP.NET Core Identity tabanlı, Gmail/Outlook benzeri kurumsal bir iç mesajlaş
 
 | Giriş | Gelen Kutusu | Yeni Mesaj |
 |---|---|---|
-| ![Giriş](screenshots/login.png) | ![Gelen Kutusu](screenshots/inbox.png) | ![Yeni Mesaj](screenshots/compose.png) |
+| ![Giriş](screenshots/Giriş.png) | ![Gelen Kutusu](screenshots/Gelenkutusu.png) | ![Yeni Mesaj](screenshots/YeniMesaj.png) |
 
-| Mesaj Detayı | Dashboard | Profil |
+| Mesaj Detayı | Dashboard | Taslaklar |
 |---|---|---|
-| ![Mesaj Detayı](screenshots/detail.png) | ![Dashboard](screenshots/dashboard.png) | ![Profil](screenshots/profile.png) |
+| ![Mesaj Detayı](screenshots/MesajDetay.png) | ![Dashboard](screenshots/Dashboar.png) | ![Taslaklar](screenshots/Taslaklar.png) |
+
+| Yıldızlı Mesajlar | Çöp Kutusu | Kayıt Doğrulama Kodu |
+|---|---|---|
+| ![Yıldızlı Mesajlar](screenshots/Yıldızlar.png) | ![Çöp Kutusu](screenshots/ÇöpKutusModal.png) | ![Kayıt Doğrulama Kodu](screenshots/KayıtKode.png) |
+
+| Şifremi Unuttum | Profil | Kategori Filtreleme |
+|---|---|---|
+| ![Şifremi Unuttum](screenshots/SifreUnutum.png) | ![Profil](screenshots/Profilsayfası.png) | ![Kategori Filtreleme](screenshots/Kategorisayfalari.png) |
 
 ## Proje Yapısı
 

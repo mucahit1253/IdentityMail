@@ -20,7 +20,7 @@ x86/
 **/appsettings.Local.json
 
 ## Uploaded user content (profile photos etc.)
-wwwroot/uploads/
+**/wwwroot/uploads/
 
 ## Rider / VS Code
 .idea/
