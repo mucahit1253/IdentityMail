@@ -80,6 +80,14 @@ ASP.NET Core Identity tabanlı, Gmail/Outlook benzeri kurumsal bir iç mesajlaş
 |---|---|---|
 | ![Şifremi Unuttum](screenshots/SifreUnutum.png) | ![Profil](screenshots/Profilsayfası.png) | ![Kategori Filtreleme](screenshots/Kategorisayfalari.png) |
 
+| 401 — Yetkisiz | 403 — Erişim Engelli | 404 — Bulunamadı |
+|---|---|---|
+| ![401](screenshots/401Hatası.png) | ![403](screenshots/403Hatası.png) | ![404](screenshots/404Hatası.png) |
+
+| 500 — Sunucu Hatası |
+|---|
+| ![500](screenshots/500Hatası.png) |
+
 ## Proje Yapısı
 
 Katmanlı mimari (DAL/BL/EntityLayer ayrımı) kullanılmamıştır; proje tek bir MVC projesi içinde aşağıdaki klasörlerle organize edilmiştir.
