@@ -1,0 +1,206 @@
+﻿@model DetailViewModel
+
+<style>
+    .detail-container {
+        width: 100%;
+        margin: 24px 0 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 32px 36px;
+    }
+
+    .detail-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .detail-subject {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 14px;
+        color: var(--text);
+    }
+
+    .detail-sender {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .detail-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--sage-soft);
+        color: var(--sage-strong);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .detail-sender-name {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--text);
+    }
+
+    .detail-sender-email {
+        font-size: 12.5px;
+        color: var(--text-muted);
+    }
+
+    .detail-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .detail-date {
+        font-size: 13px;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+
+    .star-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #C9C3B7;
+        font-size: 17px;
+    }
+
+        .star-btn:hover {
+            background: var(--border-soft);
+        }
+
+        .star-btn.active {
+            color: #D4A24C;
+            border-color: #E9D6AE;
+            background: #FDF8EE;
+        }
+
+    .detail-body {
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: var(--text-2);
+        margin-bottom: 28px;
+    }
+
+        .detail-body blockquote {
+            margin: 10px 0 0;
+            padding-left: 14px;
+            border-left: 3px solid var(--border);
+            color: var(--text-muted);
+        }
+
+    .detail-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-back {
+        padding: 11px 22px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text-2);
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+    }
+
+        .btn-back:hover {
+            background: var(--border-soft);
+        }
+
+    .btn-reply {
+        padding: 11px 22px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--sage-strong);
+        color: #fff;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-reply:hover {
+            background: var(--sage-hover);
+            color: #fff;
+        }
+</style>
+
+<div class="detail-container">
+
+    <div class="detail-top">
+        <div>
+            <h1 class="detail-subject">@Model.Subject</h1>
+            <div class="detail-sender">
+                <div class="detail-avatar">@Model.SenderName.Substring(0, 1)</div>
+                <div>
+                    <div class="detail-sender-name">@Model.SenderName</div>
+                    <div class="detail-sender-email">@Model.SenderEmail</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-meta">
+            <span class="detail-date">@Model.SentDate.ToString("dd MMMM yyyy HH:mm")</span>
+            <form asp-controller="Message" asp-action="ToggleStar" method="post">
+                <input type="hidden" name="id" value="@Model.MessageId" />
+                <button type="submit" class="star-btn @(Model.IsStarred ? "active" : "")">
+                    <i class="bi @(Model.IsStarred ? "bi-star-fill" : "bi-star")"></i>
+                </button>
+            </form>
+            <form asp-controller="Message" asp-action="AssignLabel" method="post" style="display:inline;">
+                <input type="hidden" name="messageId" value="@Model.MessageId" />
+                <select asp-for="CurrentLabel" class="form-select" style="display:inline-block; width:auto;" onchange="this.form.submit()">
+                    <option value="">Etiket seç</option>
+                    <option value="Is">İş</option>
+                    <option value="Kisisel">Kişisel</option>
+                    <option value="Onemli">Önemli</option>
+                    <option value="Egitim">Eğitim</option>
+                    <option value="Finans">Finans</option>
+                    <option value="Diger">Diğer</option>
+                </select>
+            </form>
+            <form asp-controller="Message" asp-action="ToggleDelete" asp-route-id="@Model.MessageId" method="post" style="display:inline;">
+                <button type="submit" class="icon-btn" title="Sil">
+                    <i class="bi bi-trash3"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="detail-body">@Html.Raw(Model.Body)</div>
+
+    <div class="detail-actions">
+        <a asp-controller="Message" asp-action="Reply" asp-route-id="@Model.MessageId" class="btn-reply">
+            <i class="bi bi-reply-fill"></i> Yanıtla
+        </a>
+        <a asp-controller="Message" asp-action="Forward" asp-route-id="@Model.MessageId" class="btn-back">
+            <i class="bi bi-arrow-right"></i> İlet
+        </a>
+        <a asp-controller="Message" asp-action="Inbox" class="btn-back">← Gelen Kutusuna Dön</a>
+    </div>
+
+</div>

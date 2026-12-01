@@ -1,0 +1,110 @@
+﻿@{
+    Layout = null;
+    int code = ViewBag.StatusCode;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@code - Bir Hata Oluştu | IdentityMail</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <style>
+        :root {
+            --app-bg: #F6F4EF;
+            --surface: #FFFFFF;
+            --border: #E3DED3;
+            --text: #2A2925;
+            --text-muted: #8A857B;
+            --sage-strong: #4D7A5B;
+            --sage-hover: #436C50;
+            --sage-soft: #E1ECE3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: var(--app-bg);
+            color: var(--text);
+        }
+
+        .error-card {
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px 40px;
+            max-width: 420px;
+        }
+
+        .error-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--sage-soft);
+            color: var(--sage-strong);
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .error-code {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0 0 8px;
+        }
+
+        .error-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 8px;
+        }
+
+        .error-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0 0 28px;
+            line-height: 1.6;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 8px;
+            background: var(--sage-strong);
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+            .btn-back:hover {
+                background: var(--sage-hover);
+                color: #fff;
+            }
+    </style>
+</head>
+<body>
+    <div class="error-card">
+        <div class="error-icon">
+            <i class="bi bi-question-circle"></i>
+        </div>
+        <div class="error-code">@code</div>
+        <div class="error-title">Bir Sorun Oluştu</div>
+        <p class="error-desc">İsteğiniz işlenirken beklenmedik bir durumla karşılaşıldı.</p>
+        <a asp-controller="Message" asp-action="Inbox" class="btn-back">Gelen Kutusuna Dön</a>
+    </div>
+</body>
+</html>

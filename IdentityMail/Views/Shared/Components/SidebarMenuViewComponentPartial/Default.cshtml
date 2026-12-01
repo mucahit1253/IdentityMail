@@ -1,0 +1,50 @@
+﻿@model SidebarMenuViewModel
+@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<div class="sidebar-heading">Ana Menü</div>
+<ul class="sidebar-menu">
+    <li>
+        <a asp-controller="Dashboard" asp-action="Dashboard" class="sidebar-link @(currentAction == "Dashboard" ? "active" : "")">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+    </li>
+    <li>
+        <a asp-controller="Message" asp-action="Inbox" class="sidebar-link @(currentAction == "Inbox" ? "active" : "")">
+            <i class="bi bi-inbox"></i> Gelen Kutusu
+            @if (Model.InboxCount > 0)
+            {
+                <span class="sidebar-count">@Model.InboxCount</span>
+            }
+        </a>
+    </li>
+    <li>
+        <a asp-controller="Message" asp-action="Sent" class="sidebar-link @(currentAction == "Sent" ? "active" : "")">
+            <i class="bi bi-send"></i> Gönderilenler
+        </a>
+    </li>
+    <li>
+        <a asp-controller="Drafts" asp-action="Drafts" class="sidebar-link @(currentAction == "Drafts" ? "active" : "")">
+            <i class="bi bi-file-earmark-text"></i> Taslaklar
+            @if (Model.DraftCount > 0)
+            {
+                <span class="sidebar-count">@Model.DraftCount</span>
+            }
+        </a>
+    </li>
+    <li>
+        <a asp-controller="Message" asp-action="Starred" class="sidebar-link @(currentAction == "Starred" ? "active" : "")">
+            <i class="bi bi-star"></i> Yıldızlı Mesajlar
+            @if (Model.StarredCount > 0)
+            {
+                <span class="sidebar-count">@Model.StarredCount</span>
+            }
+        </a>
+    </li>
+    <li>
+        <a asp-controller="Message" asp-action="Trash" class="sidebar-link @(currentAction == "Trash" ? "active" : "")">
+            <i class="bi bi-trash3"></i> Çöp Kutusu
+        </a>
+    </li>
+</ul>

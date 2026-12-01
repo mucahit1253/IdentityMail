@@ -1,0 +1,46 @@
+﻿@model ProfileViewModel
+
+
+
+<div class="profile-container">
+
+    <div class="profile-header">
+        <div class="profile-avatar">
+            @if (!string.IsNullOrEmpty(Model.ProfileImage))
+            {
+                <img src="@Model.ProfileImage" alt="Profil fotoğrafı" />
+            }
+            else
+            {
+                @Model.Name.Substring(0, 1)
+                @Model.Surname.Substring(0, 1)
+            }
+        </div>
+        <div>
+            <div class="profile-fullname">@Model.Name @Model.Surname</div>
+            <div class="profile-email">@Model.Email</div>
+        </div>
+    </div>
+
+    <div class="profile-info-row">
+        <span class="profile-info-label">Ad</span>
+        <span class="profile-info-value">@Model.Name</span>
+    </div>
+    <div class="profile-info-row">
+        <span class="profile-info-label">Soyad</span>
+        <span class="profile-info-value">@Model.Surname</span>
+    </div>
+    <div class="profile-info-row">
+        <span class="profile-info-label">E-posta</span>
+        <span class="profile-info-value">@Model.Email</span>
+    </div>
+    <div class="profile-info-row">
+        <span class="profile-info-label">Üyelik Tarihi</span>
+        <span class="profile-info-value">@Model.CreatedDate.ToString("dd MMMM yyyy")</span>
+    </div>
+
+    <div class="profile-actions">
+        <a asp-controller="Profile" asp-action="EditProfile" class="btn-send">Bilgileri Düzenle</a>
+        <a asp-controller="Profile" asp-action="ChangePassword" class="btn-cancel">Şifre Değiştir</a>
+    </div>
+</div>

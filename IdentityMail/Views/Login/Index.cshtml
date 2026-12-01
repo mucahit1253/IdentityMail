@@ -1,0 +1,243 @@
+﻿@model LoginViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap — IdentityMail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --app-bg: #F6F4EF;
+            --surface: #FFFFFF;
+            --border: #E3DED3;
+            --text: #2A2925;
+            --text-muted: #8A857B;
+            --sage-strong: #4D7A5B;
+            --sage-hover: #436C50;
+            --danger: #9E4638;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Inter", sans-serif;
+            background: var(--app-bg);
+            color: var(--text);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 36px 32px;
+            box-shadow: 0 12px 32px rgba(42, 41, 37, .06);
+        }
+
+        .auth-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .auth-brand-name {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .auth-brand-tagline {
+            display: block;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .auth-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .auth-subtitle {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin: 0 0 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+            .form-group label {
+                display: block;
+                font-size: 13px;
+                font-weight: 600;
+                margin-bottom: 6px;
+            }
+
+            .form-group input[type="email"],
+            .form-group input[type="password"] {
+                width: 100%;
+                height: 42px;
+                padding: 0 12px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 14px;
+                color: var(--text);
+                background: var(--app-bg);
+            }
+
+            .form-group input:focus {
+                outline: none;
+                border-color: var(--sage-strong);
+                background: var(--surface);
+            }
+
+        .field-error {
+            color: var(--danger);
+            font-size: 12.5px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            color: var(--text-2);
+            margin-bottom: 20px;
+        }
+
+            .remember-row input {
+                width: auto;
+                height: auto;
+            }
+
+        .btn-submit {
+            width: 100%;
+            height: 44px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--sage-strong);
+            color: #fff;
+            font-weight: 600;
+            font-size: 14.5px;
+            cursor: pointer;
+        }
+
+            .btn-submit:hover {
+                background: var(--sage-hover);
+            }
+
+        .validation-summary {
+            background: #F5DCD6;
+            color: var(--danger);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            list-style: none;
+        }
+
+            .validation-summary ul {
+                margin: 0;
+                padding-left: 18px;
+                list-style: disc;
+            }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+            .auth-footer a {
+                color: var(--sage-strong);
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+        .forgot-password-link {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--sage-strong, #4D7A5B);
+            text-decoration: none;
+        }
+
+            .forgot-password-link:hover {
+                color: var(--sage-hover, #436C50);
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="auth-brand">
+            <svg width="30" height="30" viewBox="0 0 32 32">
+                <rect width="32" height="32" rx="8" fill="#4D7A5B" />
+                <rect x="7.5" y="10" width="17" height="12.5" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+                <path d="M8.5 11.5 L16 17 L23.5 11.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+                <div class="auth-brand-name">IdentityMail</div>
+                <span class="auth-brand-tagline">Kurumsal E-posta</span>
+            </div>
+        </div>
+
+        <h1 class="auth-title">Giriş Yap</h1>
+        <p class="auth-subtitle">Hesabına giriş yapmak için bilgilerini gir.</p>
+
+        <div asp-validation-summary="All" class="validation-summary"></div>
+
+        <form asp-controller="Login" asp-action="Index" method="post">
+            <div class="form-group">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" type="email" placeholder="ornek@mail.com" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password">Şifre</label>
+                <input asp-for="Password" type="password" placeholder="••••••••" />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+
+            <label class="remember-row">
+                <input asp-for="RememberMe" type="checkbox" />
+                Beni hatırla
+            </label>
+
+            <button type="submit" class="btn-submit">Giriş Yap</button>
+        </form>
+        <div class="d-flex justify-content-end mb-3">
+            <a asp-controller="Account" asp-action="ForgotPassword" class="forgot-password-link">Şifremi Unuttum?</a>
+        </div>
+        <div class="auth-footer">
+            Hesabın yok mu? <a asp-controller="Register" asp-action="Index">Kayıt Ol</a>
+
+        </div>
+        
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+﻿@model IdentityMail.Models.ComposeViewModel
+@{
+    ViewBag.Title = "Yeni Mesaj";
+}
+
+<div class="compose-wrapper">
+    <div class="compose-container">
+        <div class="compose-header">
+            <h4>Yeni Mesaj</h4>
+            <p>Yeni bir mesaj oluştur ve gönder</p>
+        </div>
+
+        <form asp-controller="Message" asp-action="Compose" method="post" class="compose-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="MessageId" />
+
+            <div class="field-group">
+                <label asp-for="RecipientEmail" class="form-label">Kime</label>
+                <input asp-for="RecipientEmail" class="form-control" placeholder="ornek@mail.com" />
+                <span asp-validation-for="RecipientEmail" class="text-danger"></span>
+            </div>
+
+            <div class="cc-bcc-toggle">
+                <a href="#" id="toggleCcBcc">Cc / Bcc ekle</a>
+            </div>
+
+            <div id="ccBccFields" class="cc-bcc-fields">
+                <div class="field-group">
+                    <label asp-for="CcEmail" class="form-label">Cc</label>
+                    <input asp-for="CcEmail" class="form-control" placeholder="Birden fazla email virgülle ayrılabilir" />
+                </div>
+                <div class="field-group">
+                    <label asp-for="BccEmail" class="form-label">Bcc</label>
+                    <input asp-for="BccEmail" class="form-control" placeholder="Birden fazla email virgülle ayrılabilir" />
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field-group flex-grow">
+                    <label asp-for="Subject" class="form-label">Konu</label>
+                    <input asp-for="Subject" class="form-control" placeholder="Konu girin" />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+
+                <div class="field-group category-field">
+                    <label asp-for="Label" class="form-label">Kategori</label>
+                    <select asp-for="Label" class="form-control" asp-items="Html.GetEnumSelectList<IdentityMail.Entities.LabelType>()">
+                        <option value="">Yok</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="form-label">Mesaj</label>
+
+                <div class="editor-wrapper">
+                    <div class="editor-toolbar">
+                        <button type="button" data-cmd="bold" title="Kalın"><i class="bi bi-type-bold"></i></button>
+                        <button type="button" data-cmd="italic" title="İtalik"><i class="bi bi-type-italic"></i></button>
+                        <button type="button" data-cmd="underline" title="Altı Çizili"><i class="bi bi-type-underline"></i></button>
+                        <span class="toolbar-divider"></span>
+                        <button type="button" data-cmd="insertUnorderedList" title="Madde İşaretli Liste"><i class="bi bi-list-ul"></i></button>
+                        <button type="button" data-cmd="insertOrderedList" title="Numaralı Liste"><i class="bi bi-list-ol"></i></button>
+                    </div>
+
+                    <div id="bodyEditor" class="editor-body" contenteditable="true">@Html.Raw(Model.Body)</div>
+                </div>
+                <input type="hidden" asp-for="Body" id="BodyHidden" />
+                <span asp-validation-for="Body" class="text-danger"></span>
+            </div>
+
+            <div class="compose-actions">
+                <button type="submit" class="btn-primary-sage">
+                    <i class="bi bi-send-fill"></i> Gönder
+                </button>
+                <button type="submit" asp-controller="Drafts" asp-action="SaveDraft" class="btn-outline-sage">
+                    <i class="bi bi-file-earmark-text"></i> Taslak Kaydet
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .compose-wrapper {
+        padding: 0 40px 32px;
+    }
+
+    .compose-container {
+        margin-top: -12px;
+        width: 100%;
+        max-width: 100%;
+        background: var(--surface, #FFFFFF);
+        border: 1px solid var(--border, #E3DED3);
+        border-radius: 18px;
+        padding: 32px 40px 36px;
+        box-shadow: 0 1px 2px rgba(42, 41, 37, 0.04), 0 14px 32px -18px rgba(42, 41, 37, 0.14);
+    }
+
+    .compose-header h4 {
+        margin: 0 0 4px;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text, #2A2925);
+    }
+
+    .compose-header p {
+        margin: 0 0 24px;
+        font-size: 13.5px;
+        color: var(--text-muted, #8A857B);
+    }
+
+    .field-group {
+        margin-bottom: 16px;
+    }
+
+    .field-row {
+        display: flex;
+        gap: 14px;
+    }
+
+        .field-row .flex-grow {
+            flex: 1;
+        }
+
+    .category-field {
+        width: 170px;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text, #2A2925);
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid var(--border, #E3DED3);
+        border-radius: 10px;
+        font-size: 14.5px;
+        background: #fff;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--sage-strong, #4D7A5B);
+            box-shadow: 0 0 0 3px rgba(77, 122, 91, 0.12);
+        }
+
+    select.form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%238A857B'%3e%3cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 16px;
+    }
+
+    .cc-bcc-toggle {
+        margin: -6px 0 16px;
+    }
+
+        .cc-bcc-toggle a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--sage-strong, #4D7A5B);
+            text-decoration: none;
+        }
+
+            .cc-bcc-toggle a:hover {
+                text-decoration: underline;
+            }
+
+    .cc-bcc-fields {
+        display: none;
+        background: var(--sage-pale, #EEF4EF);
+        border-radius: 12px;
+        padding: 14px 16px 2px;
+        margin-bottom: 16px;
+    }
+
+    .text-danger {
+        font-size: 12.5px;
+        display: block;
+        margin-top: 4px;
+    }
+
+    .editor-wrapper {
+        border: 1px solid var(--border, #E3DED3);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .editor-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 6px 8px;
+        background: var(--sage-pale, #EEF4EF);
+        border-bottom: 1px solid var(--border, #E3DED3);
+    }
+
+        .editor-toolbar button {
+            border: none;
+            background: transparent;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            color: var(--sage-strong, #4D7A5B);
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.12s ease;
+        }
+
+            .editor-toolbar button:hover {
+                background: var(--sage-soft, #E1ECE3);
+            }
+
+    .toolbar-divider {
+        width: 1px;
+        height: 20px;
+        background: var(--border, #E3DED3);
+        margin: 0 6px;
+    }
+
+    .editor-body {
+        min-height: 200px;
+        padding: 14px 16px;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--text, #2A2925);
+    }
+
+        .editor-body:focus {
+            outline: none;
+        }
+
+    .compose-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .btn-primary-sage,
+    .btn-outline-sage {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 24px;
+        border-radius: 10px;
+        font-size: 14.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .btn-primary-sage {
+        border: none;
+        background: var(--sage-strong, #4D7A5B);
+        color: #fff;
+    }
+
+        .btn-primary-sage:hover {
+            background: var(--sage-hover, #436C50);
+        }
+
+    .btn-outline-sage {
+        border: 1px solid var(--border, #E3DED3);
+        background: #fff;
+        color: var(--text-muted, #8A857B);
+    }
+
+        .btn-outline-sage:hover {
+            border-color: var(--sage-strong, #4D7A5B);
+            color: var(--sage-strong, #4D7A5B);
+        }
+</style>
+
+@section Scripts {
+    <script>
+        document.getElementById('toggleCcBcc').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('ccBccFields').style.display = 'block';
+            this.parentElement.style.display = 'none';
+        });
+
+        document.querySelectorAll('.editor-toolbar button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.execCommand(this.dataset.cmd, false, null);
+                document.getElementById('bodyEditor').focus();
+            });
+        });
+
+        document.querySelector('.compose-form').addEventListener('submit', function() {
+            document.getElementById('BodyHidden').value = document.getElementById('bodyEditor').innerHTML;
+        });
+    </script>
+}

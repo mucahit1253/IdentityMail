@@ -1,0 +1,74 @@
+﻿@model List<SentMessageViewModel>
+@{
+    ViewData["Title"] = "Gönderilenler";
+}
+
+
+
+<div class="inbox-container">
+
+    <div class="inbox-header">
+        <div>
+            <h1 class="inbox-title">
+                Gönderilenler
+                <span class="inbox-stat">@Model.Count mesaj</span>
+            </h1>
+            <p class="inbox-subtitle">Gönderdiğiniz mesajları görüntüleyin.</p>
+        </div>
+        <span class="inbox-updated"><i class="bi bi-arrow-repeat me-1"></i>Son eşitleme: bugün @DateTime.Now.ToString("HH:mm")</span>
+    </div>
+
+    <div class="inbox-filter-bar">
+        <div class="inbox-filters">
+            <a asp-controller="Message" asp-action="Sent" class="inbox-filter active">Tümü <span class="filter-count">@Model.Count</span></a>
+        </div>
+        <form asp-controller="Message" asp-action="Sent" method="get" class="inbox-search">
+            <i class="bi bi-search"></i>
+            <input type="search" name="searchTerm" value="@ViewBag.SearchTerm" placeholder="Alıcı veya konuda ara" />
+        </form>
+    </div>
+
+    <section class="inbox-panel">
+        <div class="inbox-toolbar">
+            <input class="form-check-input" type="checkbox" />
+            <span class="toolbar-divider"></span>
+            <button type="button" class="icon-btn" title="Çöp kutusuna taşı"><i class="bi bi-trash3"></i></button>
+            <span class="toolbar-divider"></span>
+            <a asp-controller="Message" asp-action="Sent" class="icon-btn" title="Yenile"><i class="bi bi-arrow-clockwise"></i></a>
+            <div class="toolbar-pagination">
+                <span>1–@Model.Count / @Model.Count</span>
+            </div>
+        </div>
+
+        <ul class="mail-list">
+            @if (!Model.Any())
+            {
+                <li class="mail-empty">
+                    <i class="bi bi-send" style="font-size:28px; display:block; margin-bottom:10px; color:#CFC9BD;"></i>
+                    <strong style="display:block; margin-bottom:2px; color:var(--text-2); font-weight:600;">Mesaj bulunamadı</strong>
+                    Henüz gönderilmiş mesaj yok.
+                </li>
+            }
+            else
+            {
+                @foreach (var msg in Model)
+                {
+                    <a asp-controller="Message" asp-action="Detail" asp-route-id="@msg.MessageId" class="mail-item mail-item-sent">
+                        <label class="mail-select"><input type="checkbox" onclick="event.stopPropagation()" /></label>
+                        <span class="mail-avatar avatar-sage">@msg.RecipientName.Substring(0, 1)</span>
+                        <span class="mail-sender" title="@msg.RecipientName">Kime: @msg.RecipientName</span>
+                        <span class="mail-body">
+                            <span class="mail-subject">@msg.Subject</span>
+                            <span class="mail-preview">@msg.Preview</span>
+                        </span>
+                        <span class="mail-date">@msg.SentDate.ToString("d MMM")</span>
+                    </a>
+                }
+            }
+        </ul>
+
+        <div class="inbox-footer">
+            <span>Bu klasörde @Model.Count mesaj bulunuyor.</span>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,169 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Sayfa Bulunamadı | IdentityMail</title>
+    <style>
+        :root {
+            --app-bg: #F6F4EF;
+            --surface: #FFFFFF;
+            --border: #E3DED3;
+            --text: #2A2925;
+            --text-muted: #8A857B;
+            --sage-strong: #4D7A5B;
+            --sage-hover: #436C50;
+            --sage-soft: #E1ECE3;
+            --sage-pale: #EEF4EF;
+            --clay: #C8672F;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: var(--text);
+            background: var(--app-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-pattern {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+            .bg-pattern svg {
+                position: absolute;
+                opacity: 0.3;
+            }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 460px;
+            width: 100%;
+            padding: 24px;
+        }
+
+        .scene {
+            width: 220px;
+            margin: 0 auto 10px;
+        }
+
+        .error-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 8px 0 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .error-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin: 0 0 32px;
+            line-height: 1.7;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 36px;
+            border-radius: 10px;
+            background: var(--sage-strong);
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            box-shadow: 0 10px 24px -10px rgba(77, 122, 91, 0.5);
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+            .btn-back:hover {
+                background: var(--sage-hover);
+                color: #fff;
+                transform: translateY(-1px);
+            }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern">
+        <svg width="90" height="60" viewBox="0 0 90 60" style="top:10%; left:8%;" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="86" height="56" rx="6" stroke="#4D7A5B" stroke-width="2" />
+            <path d="M4 6L45 34L86 6" stroke="#4D7A5B" stroke-width="2" />
+        </svg>
+        <svg width="55" height="36" viewBox="0 0 90 60" style="top:78%; left:84%;" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="86" height="56" rx="6" stroke="#C8672F" stroke-width="2" />
+            <path d="M4 6L45 34L86 6" stroke="#C8672F" stroke-width="2" />
+        </svg>
+        <svg width="45" height="30" viewBox="0 0 90 60" style="top:82%; left:6%;" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="86" height="56" rx="6" stroke="#C8672F" stroke-width="2" />
+            <path d="M4 6L45 34L86 6" stroke="#C8672F" stroke-width="2" />
+        </svg>
+    </div>
+
+    <div class="content">
+        <div class="scene">
+            <svg width="220" height="170" viewBox="0 0 220 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- çarpık tabela direği -->
+                <rect x="47" y="60" width="6" height="95" fill="#8A857B" />
+                <g transform="rotate(-18 60 85)">
+                    <rect x="25" y="78" width="55" height="16" rx="3" fill="#E1ECE3" stroke="#4D7A5B" stroke-width="2" />
+                </g>
+                <g transform="rotate(22 60 110)">
+                    <rect x="20" y="104" width="55" height="16" rx="3" fill="#FFFFFF" stroke="#C8672F" stroke-width="2" />
+                </g>
+
+                <!-- boş, örümcek ağlı posta kutusu -->
+                <rect x="150" y="110" width="44" height="40" rx="6" fill="#E1ECE3" stroke="#4D7A5B" stroke-width="3" />
+                <rect x="150" y="110" width="44" height="12" rx="6" fill="#4D7A5B" />
+                <path d="M160 150 L160 160" stroke="#4D7A5B" stroke-width="5" stroke-linecap="round" />
+                <path d="M184 150 L184 160" stroke="#4D7A5B" stroke-width="5" stroke-linecap="round" />
+                <path d="M158 128 Q165 134 158 140" stroke="#8A857B" stroke-width="1.3" fill="none" opacity="0.6" />
+                <path d="M186 130 Q180 136 186 142" stroke="#8A857B" stroke-width="1.3" fill="none" opacity="0.6" />
+
+                <!-- kafasını kaşıyan şaşkın postacı -->
+                <g>
+                    <ellipse cx="115" cy="128" rx="13" ry="18" fill="#4D7A5B" />
+                    <circle cx="115" cy="98" r="14" fill="#F0C8A0" />
+                    <circle cx="111" cy="97" r="1.6" fill="#2A2925" />
+                    <circle cx="119" cy="97" r="1.6" fill="#2A2925" />
+                    <path d="M110 104 Q115 101 120 104" stroke="#2A2925" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                    <!-- kafasını kaşıyan kol -->
+                    <path d="M122 110 Q132 100 128 90" stroke="#F0C8A0" stroke-width="7" stroke-linecap="round" fill="none" />
+                    <!-- sarkan diğer kol -->
+                    <path d="M105 112 L92 128" stroke="#F0C8A0" stroke-width="7" stroke-linecap="round" />
+                    <!-- bacaklar -->
+                    <path d="M108 145 L104 165" stroke="#2A2925" stroke-width="8" stroke-linecap="round" />
+                    <path d="M122 145 L126 165" stroke="#2A2925" stroke-width="8" stroke-linecap="round" />
+                </g>
+
+                <!-- soru işareti -->
+                <text x="128" y="55" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#C8672F">?</text>
+            </svg>
+        </div>
+        <div class="error-title">Bu adres pek tanıdık gelmedi</div>
+        <p class="error-desc">Haritaya da baktık, posta kutusuna da — aradığın sayfa burada değil. Belki taşındı, belki hiç var olmadı.</p>
+        <a asp-controller="Message" asp-action="Inbox" class="btn-back">Gelen Kutusuna Dön</a>
+    </div>
+</body>
+</html>

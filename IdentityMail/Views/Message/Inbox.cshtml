@@ -1,0 +1,98 @@
+﻿@model List<InboxMessageViewModel>
+@{
+    ViewData["Title"] = "Gelen Kutusu";
+    var unreadCount = Model.Count(x => !x.IsRead);
+}
+
+<div class="inbox-container">
+
+    <div class="inbox-header">
+        <div>
+            <h1 class="inbox-title">
+                Gelen Kutusu
+                <span class="inbox-stat">@Model.Count mesaj</span>
+                <span class="inbox-stat is-unread">@unreadCount okunmamış</span>
+            </h1>
+            <p class="inbox-subtitle">Gelen mesajlarınızı görüntüleyin ve yönetin.</p>
+        </div>
+        <span class="inbox-updated"><i class="bi bi-arrow-repeat me-1"></i>Son eşitleme: bugün @DateTime.Now.ToString("HH:mm")</span>
+    </div>
+
+    <div class="inbox-filter-bar">
+        <div class="inbox-filters">
+            <a asp-controller="Message" asp-action="Inbox" class="inbox-filter active">Tümü <span class="filter-count">@Model.Count</span></a>
+            <a asp-controller="Message" asp-action="Inbox" asp-route-filter="unread" class="inbox-filter">Okunmamış <span class="filter-count">@unreadCount</span></a>
+        </div>
+        <form asp-controller="Message" asp-action="Inbox" method="get" class="inbox-search">
+            <i class="bi bi-search"></i>
+            <input type="search" name="searchTerm" value="@ViewBag.SearchTerm" placeholder="Gönderen, konu veya içerikte ara" />
+        </form>
+    </div>
+
+    <form asp-controller="Message" asp-action="MarkRead" method="post" id="bulkForm">
+        <section class="inbox-panel">
+            <div class="inbox-toolbar">
+                <input class="form-check-input" type="checkbox" id="selectAll" onclick="toggleAll(this)" />
+                <span class="toolbar-divider"></span>
+                <button type="submit" asp-controller="Message" asp-action="MarkRead" class="icon-btn" title="Okundu işaretle">
+                    <i class="bi bi-envelope-open"></i>
+                </button>
+                <button type="submit" asp-controller="Message" asp-action="MarkUnread" class="icon-btn" title="Okunmadı işaretle">
+                    <i class="bi bi-envelope"></i>
+                </button>
+                <button type="submit" asp-controller="Message" asp-action="BulkDelete" class="icon-btn" title="Çöp kutusuna taşı">
+                    <i class="bi bi-trash3"></i>
+                </button>
+                <span class="toolbar-divider"></span>
+                <a asp-controller="Message" asp-action="Inbox" class="icon-btn" title="Yenile"><i class="bi bi-arrow-clockwise"></i></a>
+                <div class="toolbar-pagination">
+                    <span>1–@Model.Count / @Model.Count</span>
+                </div>
+            </div>
+
+            <ul class="mail-list">
+                @if (!Model.Any())
+                {
+                    <li class="mail-empty">
+                        <i class="bi bi-inbox" style="font-size:28px; display:block; margin-bottom:10px; color:#CFC9BD;"></i>
+                        <strong style="display:block; margin-bottom:2px; color:var(--text-2); font-weight:600;">Mesaj bulunamadı</strong>
+                        Gelen kutunda henüz mesaj yok.
+                    </li>
+                }
+                else
+                {
+                    @foreach (var msg in Model)
+                    {
+                        <div class="mail-item @(msg.IsRead ? "" : "unread")" onclick="window.location='@Url.Action("Detail", new { id = msg.MessageId })'">
+                            <label class="mail-select">
+                                <input type="checkbox" name="selectedIds" value="@msg.MessageId" class="mail-checkbox" onclick="event.stopPropagation()" />
+                            </label>
+                            <button class="mail-star @(msg.IsStarred ? "active" : "")" onclick="event.stopPropagation(); event.preventDefault()">
+                                <i class="bi @(msg.IsStarred ? "bi-star-fill" : "bi-star")"></i>
+                            </button>
+                            <span class="mail-avatar @msg.AvatarClass">@msg.SenderInitials</span>
+                            <span class="mail-sender" title="@msg.SenderName">@msg.SenderName</span>
+                            <span class="mail-body">
+                                <span class="mail-subject">@msg.Subject</span>
+                                <span class="mail-preview">@msg.Preview</span>
+                            </span>
+                            <span class="mail-date">@msg.SentDate.ToString("d MMM")</span>
+                        </div>
+                    }
+                }
+            </ul>
+
+            <div class="inbox-footer">
+                <span>Bu klasörde @Model.Count mesaj bulunuyor.</span>
+            </div>
+        </section>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleAll(source) {
+            document.querySelectorAll('.mail-checkbox').forEach(cb => cb.checked = source.checked);
+        }
+    </script>
+}

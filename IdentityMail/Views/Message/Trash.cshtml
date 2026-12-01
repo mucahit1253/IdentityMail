@@ -1,0 +1,134 @@
+﻿@model List<TrashMessageViewModel>
+@{
+    ViewData["Title"] = "Çöp Kutusu";
+}
+
+<div class="inbox-container">
+
+    <div class="inbox-header">
+        <div>
+            <h1 class="inbox-title">
+                Çöp Kutusu
+                <span class="inbox-stat">@Model.Count mesaj</span>
+            </h1>
+            <p class="inbox-subtitle">Silinen mesajlarınızı görüntüleyin, geri yükleyin veya kalıcı olarak silin.</p>
+        </div>
+        <span class="inbox-updated"><i class="bi bi-arrow-repeat me-1"></i>Son eşitleme: bugün @DateTime.Now.ToString("HH:mm")</span>
+    </div>
+
+    <div class="inbox-filter-bar">
+        <div class="inbox-filters">
+            <a asp-controller="Message" asp-action="Trash" class="inbox-filter active">Tümü <span class="filter-count">@Model.Count</span></a>
+        </div>
+        <div class="inbox-search">
+            <i class="bi bi-search"></i>
+            <input type="search" placeholder="Gönderen veya konuda ara" />
+        </div>
+    </div>
+
+    <section class="inbox-panel">
+        <div class="inbox-toolbar">
+            <input class="form-check-input" type="checkbox" />
+            <span class="toolbar-divider"></span>
+            <a asp-controller="Message" asp-action="Trash" class="icon-btn" title="Yenile"><i class="bi bi-arrow-clockwise"></i></a>
+            <div class="toolbar-pagination">
+                <span>1–@Model.Count / @Model.Count</span>
+            </div>
+        </div>
+
+        <ul class="mail-list">
+            @if (!Model.Any())
+            {
+                <li class="mail-empty">
+                    <i class="bi bi-trash3" style="font-size:28px; display:block; margin-bottom:10px; color:#CFC9BD;"></i>
+                    <strong style="display:block; margin-bottom:2px; color:var(--text-2); font-weight:600;">Çöp kutusu boş</strong>
+                    Silinmiş mesaj yok.
+                </li>
+            }
+            else
+            {
+                @foreach (var msg in Model)
+                {
+                    <div class="mail-item">
+                        <label class="mail-select"><input type="checkbox" /></label>
+                        <span class="mail-avatar avatar-sage">@msg.SenderName.Substring(0, 1)</span>
+                        <span class="mail-sender" title="@msg.SenderName">@msg.SenderName</span>
+                        <span class="mail-body">
+                            <span class="mail-subject">@msg.Subject</span>
+                            <span class="mail-preview">@msg.Preview</span>
+                        </span>
+                        <span class="mail-date">@msg.SentDate.ToString("d MMM")</span>
+
+                        <button type="button" class="icon-btn" title="Geri Yükle"
+                                data-bs-toggle="modal" data-bs-target="#restoreModal" data-id="@msg.MessageId">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </button>
+
+                        <button type="button" class="icon-btn" title="Kalıcı Sil"
+                                data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="@msg.MessageId">
+                            <i class="bi bi-trash3-fill"></i>
+                        </button>
+                    </div>
+                }
+            }
+        </ul>
+
+        <div class="inbox-footer">
+            <span>Çöp kutusunda @Model.Count mesaj bulunuyor.</span>
+        </div>
+    </section>
+</div>
+<div class="modal fade" id="restoreModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Mesajı Geri Yükle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Bu mesajı Gelen Kutusu'na geri yüklemek istediğinize emin misiniz?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" data-bs-dismiss="modal">Vazgeç</button>
+                <form id="restoreForm" asp-controller="Message" asp-action="Restore" method="post">
+                    <input type="hidden" name="id" id="restoreMessageId" />
+                    <button type="submit" class="btn-send">Geri Yükle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Mesajı Kalıcı Sil</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Bu işlem geri alınamaz. Mesajı kalıcı olarak silmek istediğinize emin misiniz?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" data-bs-dismiss="modal">Vazgeç</button>
+                <form id="deleteForm" asp-controller="Message" asp-action="DeletePermanent" method="post">
+                    <input type="hidden" name="id" id="deleteMessageId" />
+                    <button type="submit" class="btn-send" style="background:#9E4638;">Kalıcı Sil</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        document.getElementById('restoreModal').addEventListener('show.bs.modal', function(event) {
+            var id = event.relatedTarget.getAttribute('data-id');
+            document.getElementById('restoreMessageId').value = id;
+        });
+
+        document.getElementById('deleteModal').addEventListener('show.bs.modal', function(event) {
+            var id = event.relatedTarget.getAttribute('data-id');
+            document.getElementById('deleteMessageId').value = id;
+        });
+    </script>
+}

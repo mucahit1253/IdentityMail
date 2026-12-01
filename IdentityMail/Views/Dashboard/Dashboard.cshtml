@@ -1,0 +1,231 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+    }
+
+    .stat-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 17px;
+        flex-shrink: 0;
+    }
+
+        .stat-icon.is-inbox {
+            background: var(--sage-soft);
+            color: var(--sage-strong);
+        }
+
+        .stat-icon.is-sent {
+            background: var(--label-support-bg);
+            color: var(--label-support-text);
+        }
+
+        .stat-icon.is-unread {
+            background: var(--peach-soft);
+            color: var(--peach-strong);
+        }
+
+        .stat-icon.is-starred {
+            background: var(--label-invoice-bg);
+            color: var(--label-invoice-text);
+        }
+
+        .stat-icon.is-draft {
+            background: var(--label-personal-bg);
+            color: var(--label-personal-text);
+        }
+
+        .stat-icon.is-trash {
+            background: var(--label-important-bg);
+            color: var(--label-important-text);
+        }
+
+    .stat-value {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    .stat-label {
+        font-size: 12.5px;
+        color: var(--text-muted);
+    }
+
+    .dashboard-section-title {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .chart-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        height: 260px;
+    }
+
+    .dashboard-top-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: start;
+        margin-bottom: 24px;
+    }
+
+    @@media (max-width: 991.98px) {
+        .dashboard-top-split {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="inbox-container">
+
+    <div class="inbox-header">
+        <div>
+            <h1 class="inbox-title">Dashboard</h1>
+            <p class="inbox-subtitle">Hesabınıza genel bakış.</p>
+        </div>
+        <span class="inbox-updated"><i class="bi bi-arrow-repeat me-1"></i>Son eşitleme: bugün @DateTime.Now.ToString("HH:mm")</span>
+    </div>
+
+    <div class="dashboard-top-split">
+        <div class="stat-grid">
+            <div class="stat-card">
+                <span class="stat-icon is-inbox"><i class="bi bi-inbox"></i></span>
+                <div>
+                    <div class="stat-value">@Model.TotalInboxCount</div>
+                    <div class="stat-label">Gelen</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon is-sent"><i class="bi bi-send"></i></span>
+                <div>
+                    <div class="stat-value">@Model.SentCount</div>
+                    <div class="stat-label">Gönderilen</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon is-unread"><i class="bi bi-envelope"></i></span>
+                <div>
+                    <div class="stat-value">@Model.UnreadCount</div>
+                    <div class="stat-label">Okunmamış</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon is-starred"><i class="bi bi-star-fill"></i></span>
+                <div>
+                    <div class="stat-value">@Model.StarredCount</div>
+                    <div class="stat-label">Yıldızlı</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon is-draft"><i class="bi bi-file-earmark-text"></i></span>
+                <div>
+                    <div class="stat-value">@Model.DraftCount</div>
+                    <div class="stat-label">Taslak</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon is-trash"><i class="bi bi-trash3"></i></span>
+                <div>
+                    <div class="stat-value">@Model.TrashCount</div>
+                    <div class="stat-label">Silinen</div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="dashboard-section-title">Son 7 Günlük Mesaj Trafiği</h2>
+            <div class="chart-panel">
+                <canvas id="trafficChart" style="width: 100%; height: 100%;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="dashboard-section-title">Son Mesajlar</h2>
+    <section class="inbox-panel">
+        <ul class="mail-list">
+            @if (!Model.RecentMessages.Any())
+            {
+                <li class="mail-empty">
+                    <i class="bi bi-inbox" style="font-size:28px; display:block; margin-bottom:10px; color:#CFC9BD;"></i>
+                    <strong style="display:block; margin-bottom:2px; color:var(--text-2); font-weight:600;">Mesaj bulunamadı</strong>
+                    Henüz hiç mesajınız yok.
+                </li>
+            }
+            else
+            {
+                @foreach (var msg in Model.RecentMessages)
+                {
+                    <a asp-controller="Message" asp-action="Detail" asp-route-id="@msg.MessageId" class="mail-item @(msg.IsRead ? "" : "unread")">
+                        <label class="mail-select"><input type="checkbox" onclick="event.stopPropagation()" /></label>
+                        <button class="mail-star @(msg.IsStarred ? "active" : "")" onclick="event.preventDefault()">
+                            <i class="bi @(msg.IsStarred ? "bi-star-fill" : "bi-star")"></i>
+                        </button>
+                        <span class="mail-avatar @msg.AvatarClass">@msg.SenderInitials</span>
+                        <span class="mail-sender" title="@msg.SenderName">@msg.SenderName</span>
+                        <span class="mail-body">
+                            <span class="mail-subject">@msg.Subject</span>
+                            <span class="mail-preview">@msg.Preview</span>
+                        </span>
+                        <span class="mail-date">@msg.SentDate.ToString("d MMM")</span>
+                    </a>
+                }
+            }
+        </ul>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        const ctx = document.getElementById('trafficChart');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(Json.Serialize(Model.ChartLabels)),
+                datasets: [{
+                    label: 'Mesaj Trafiği',
+                    data: @Html.Raw(Json.Serialize(Model.ChartCounts)),
+                    borderColor: '#4D7A5B',
+                    backgroundColor: 'rgba(77, 122, 91, 0.12)',
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: '#4D7A5B'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                }
+            }
+        });
+    </script>
+}

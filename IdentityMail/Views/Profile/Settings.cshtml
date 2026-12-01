@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Ayarlar";
+}
+
+<div class="profile-container">
+    <h1 class="change-password-title">Ayarlar</h1>
+
+    <div class="profile-info-row">
+        <span class="profile-info-label">Hesap Bilgileri</span>
+        <a asp-controller="Profile" asp-action="EditProfile" class="btn-cancel">Düzenle</a>
+    </div>
+    <div class="profile-info-row">
+        <span class="profile-info-label">Şifre</span>
+        <a asp-controller="Profile" asp-action="ChangePassword" class="btn-cancel">Değiştir</a>
+    </div>
+</div>

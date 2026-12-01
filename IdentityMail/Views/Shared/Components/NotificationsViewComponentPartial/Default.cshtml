@@ -1,0 +1,34 @@
+@model IdentityMail.Models.NotificationsViewModel
+
+@if (Model.UnreadCount > 0)
+{
+    <span class="notify-dot"></span>
+}
+
+<div class="dropdown-panel" id="notificationsPanel">
+    <div class="dropdown-panel-header">
+        <span>Bildirimler</span>
+        @if (Model.UnreadCount > 0)
+        {
+            <span class="dropdown-panel-count">@Model.UnreadCount yeni</span>
+        }
+    </div>
+    <div class="dropdown-panel-body">
+        @if (Model.Items.Count == 0)
+        {
+            <div class="dropdown-panel-empty">Okunmamış mesajınız yok.</div>
+        }
+        else
+        {
+            foreach (var item in Model.Items)
+            {
+                <a asp-controller="Message" asp-action="Detail" asp-route-id="@item.MessageId" class="dropdown-panel-item">
+                    <span class="dropdown-panel-item-title">@item.SenderName</span>
+                    <span class="dropdown-panel-item-sub">@item.Subject</span>
+                    <span class="dropdown-panel-item-date">@item.SentDate.ToString("d MMM, HH:mm")</span>
+                </a>
+            }
+        }
+    </div>
+    <a asp-controller="Message" asp-action="Inbox" class="dropdown-panel-footer">Tüm gelen kutusunu gör</a>
+</div>

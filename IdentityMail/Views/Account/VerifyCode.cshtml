@@ -1,0 +1,206 @@
+﻿@model VerifyCodeViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kod Doğrula — IdentityMail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --app-bg: #F6F4EF;
+            --surface: #FFFFFF;
+            --border: #E3DED3;
+            --text: #2A2925;
+            --text-muted: #8A857B;
+            --sage-strong: #4D7A5B;
+            --sage-hover: #436C50;
+            --sage-soft: #E1ECE3;
+            --danger: #9E4638;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Inter", sans-serif;
+            background: var(--app-bg);
+            color: var(--text);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 36px 32px;
+            box-shadow: 0 12px 32px rgba(42, 41, 37, .06);
+            text-align: center;
+        }
+
+        .auth-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--sage-soft);
+            color: var(--sage-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 24px;
+        }
+
+        .auth-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .auth-subtitle {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin: 0 0 26px;
+            line-height: 1.5;
+        }
+
+        .code-input {
+            width: 100%;
+            height: 56px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--app-bg);
+            font-family: inherit;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 10px;
+            text-align: center;
+            color: var(--sage-strong);
+            margin-bottom: 8px;
+        }
+
+            .code-input:focus {
+                outline: none;
+                border-color: var(--sage-strong);
+                background: var(--surface);
+            }
+
+        .field-error {
+            color: var(--danger);
+            font-size: 12.5px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .validation-summary {
+            background: #F5DCD6;
+            color: var(--danger);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            margin-bottom: 18px;
+            list-style: none;
+            text-align: left;
+        }
+
+            .validation-summary ul {
+                margin: 0;
+                padding-left: 18px;
+                list-style: disc;
+            }
+
+        .btn-submit {
+            width: 100%;
+            height: 44px;
+            margin-top: 10px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--sage-strong);
+            color: #fff;
+            font-weight: 600;
+            font-size: 14.5px;
+            cursor: pointer;
+        }
+
+            .btn-submit:hover {
+                background: var(--sage-hover);
+            }
+
+        .auth-footer {
+            margin-top: 18px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+            .auth-footer a {
+                color: var(--sage-strong);
+                font-weight: 600;
+                text-decoration: none;
+            }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="auth-icon">✉️</div>
+        <h1 class="auth-title">Kodunuzu Girin</h1>
+        <p class="auth-subtitle">Email adresinize gönderdiğimiz 6 haneli doğrulama kodunu girin. Kod 3 dakika geçerlidir.</p>
+
+        <div asp-validation-summary="All" class="validation-summary"></div>
+        <div id="countdown" style="font-size:14px; font-weight:600; color:var(--sage-strong); margin-bottom:16px;"></div>
+
+        <form asp-controller="Account" asp-action="VerifyCode" method="post">
+            <input type="hidden" asp-for="UserId" />
+
+            <input asp-for="Code" class="code-input" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="000000" autofocus />
+            <span asp-validation-for="Code" class="field-error"></span>
+
+            <button type="submit" class="btn-submit">Doğrula</button>
+        </form>
+
+        <div class="auth-footer">
+            Kod gelmedi mi? <a asp-controller="Account" asp-action="ResendCode">Yeniden Gönder</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        let remaining = @ViewBag.RemainingSeconds;
+        const countdownEl = document.getElementById('countdown');
+        const submitBtn = document.querySelector('.btn-submit');
+        const resendLink = document.querySelector('.auth-footer a');
+
+        function updateCountdown() {
+            if (remaining <= 0) {
+                countdownEl.textContent = "Kodun süresi doldu.";
+                countdownEl.style.color = "#9E4638";
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = "0.5";
+                submitBtn.style.cursor = "not-allowed";
+                return;
+            }
+
+            const m = Math.floor(remaining / 60);
+            const s = remaining % 60;
+            countdownEl.textContent = "Kalan süre: " + m + ":" + s.toString().padStart(2, '0');
+
+            remaining--;
+            setTimeout(updateCountdown, 1000);
+        }
+
+        updateCountdown();
+    </script>
+</body>
+</html>

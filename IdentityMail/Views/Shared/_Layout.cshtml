@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - IdentityMail</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mail.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="sidebar-backdrop" onclick="document.body.classList.remove('sidebar-open')"></div>
+
+    <aside class="app-sidebar">
+        <div class="sidebar-brand">
+            <i class="bi bi-envelope-fill" style="font-size:28px; color:var(--sage-strong);"></i>
+            <div>
+                <div class="sidebar-brand-name">IdentityMail</div>
+                <span class="sidebar-brand-tagline">Kurumsal E-posta</span>
+            </div>
+        </div>
+
+        <div class="sidebar-compose">
+            <a asp-controller="Message" asp-action="Compose" class="btn-compose">
+                <i class="bi bi-pencil-square"></i> Yeni Mesaj
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            @await Component.InvokeAsync("SidebarMenuViewComponentPartial")
+
+            <div class="sidebar-heading">Hesap</div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a asp-controller="Profile" asp-action="Profile" class="sidebar-link">
+                        <i class="bi bi-person"></i> Profilim
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Profile" asp-action="Settings" class="sidebar-link">
+                        <i class="bi bi-gear"></i> Ayarlar
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-heading">Etiketler</div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a asp-controller="Message" asp-action="Label" asp-route-name="Is" class="sidebar-link">
+                        <i class="bi bi-tag-fill tag-work"></i> İş
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Message" asp-action="Label" asp-route-name="Kisisel" class="sidebar-link">
+                        <i class="bi bi-tag-fill tag-personal"></i> Kişisel
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Message" asp-action="Label" asp-route-name="Onemli" class="sidebar-link">
+                        <i class="bi bi-tag-fill tag-important"></i> Önemli
+                    </a>
+                </li>
+                <a asp-controller="Message" asp-action="Label" asp-route-name="Egitim" class="sidebar-link">
+                    <i class="bi bi-tag-fill tag-education"></i> Eğitim
+                </a>
+                <a asp-controller="Message" asp-action="Label" asp-route-name="Finans" class="sidebar-link">
+                    <i class="bi bi-tag-fill tag-finance"></i> Finans
+                </a>
+                <a asp-controller="Message" asp-action="Label" asp-route-name="Diger" class="sidebar-link">
+                    <i class="bi bi-tag-fill tag-other"></i> Diğer
+                </a>
+            </ul>
+        </nav>
+
+        <div class="sidebar-storage">
+            <div class="storage-title">
+                <span>Depolama</span>
+                <span>%24</span>
+            </div>
+            <div class="storage-bar"><span style="width:24%"></span></div>
+            <div class="storage-text">2,4 GB / 10 GB kullanıldı</div>
+        </div>
+    </aside>
+
+    <div class="app-main">
+        <header class="app-navbar">
+            <button type="button" class="icon-btn" onclick="document.body.classList.toggle('sidebar-collapsed'); document.body.classList.toggle('sidebar-open')">
+                <i class="bi bi-layout-sidebar"></i>
+            </button>
+
+            <div class="navbar-search">
+                <i class="bi bi-search"></i>
+                <input type="search" placeholder="Mesaj, kişi veya dosya ara..." />
+            </div>
+
+            <div class="navbar-actions">
+                <div class="navbar-dropdown-wrapper">
+                    <button type="button" class="icon-btn" title="Bildirimler" onclick="toggleDropdown(event, 'notificationsPanel')">
+                        <i class="bi bi-bell"></i>
+                    </button>
+                    @await Component.InvokeAsync("NotificationsViewComponentPartial")
+                </div>
+
+                <div class="navbar-dropdown-wrapper">
+                    <button type="button" class="icon-btn" title="Yardım" onclick="toggleDropdown(event, 'helpPanel')">
+                        <i class="bi bi-question-circle"></i>
+                    </button>
+                    <div class="dropdown-panel" id="helpPanel">
+                        <div class="dropdown-panel-header">
+                            <span>Yardım</span>
+                        </div>
+                        <div class="dropdown-panel-body">
+                            <div class="help-item">
+                                <strong>Mesaj nasıl gönderilir?</strong>
+                                <p>Sol menüden "Yeni Mesaj"a tıklayıp alıcı e-postasını, konuyu ve içeriği yazdıktan sonra "Gönder"e bas.</p>
+                            </div>
+                            <div class="help-item">
+                                <strong>Taslak nasıl kaydedilir?</strong>
+                                <p>Mesaj yazarken "Taslak Kaydet"e basarsan Taslaklar klasöründen daha sonra düzenleyip gönderebilirsin.</p>
+                            </div>
+                            <div class="help-item">
+                                <strong>Bir mesajı nasıl geri getiririm?</strong>
+                                <p>Çöp Kutusu'na git, mesajın yanındaki "Geri Yükle" simgesine tıkla.</p>
+                            </div>
+                            <div class="help-item">
+                                <strong>Şifremi unuttum, ne yapmalıyım?</strong>
+                                <p>Giriş ekranındaki "Şifremi Unuttum" bağlantısına tıklayıp e-postana gelen kodu kullan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <span class="navbar-divider"></span>
+                @await Component.InvokeAsync("UserInfoViewComponentPartial")
+                
+            </div>
+        </header>
+
+        <main class="page-content">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div id="toastSuccess" class="app-toast app-toast-success">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>@TempData["SuccessMessage"]</span>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div id="toastError" class="app-toast app-toast-error">
+                    <i class="bi bi-x-circle-fill"></i>
+                    <span>@TempData["ErrorMessage"]</span>
+                </div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleDropdown(e, panelId) {
+            e.preventDefault();
+            e.stopPropagation();
+            var panel = document.getElementById(panelId);
+            var isOpen = panel.classList.contains('open');
+
+            document.querySelectorAll('.dropdown-panel.open').forEach(function (p) {
+                p.classList.remove('open');
+            });
+
+            if (!isOpen) panel.classList.add('open');
+        }
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.navbar-dropdown-wrapper')) {
+                document.querySelectorAll('.dropdown-panel.open').forEach(function (p) {
+                    p.classList.remove('open');
+                });
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

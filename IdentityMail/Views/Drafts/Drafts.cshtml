@@ -1,0 +1,103 @@
+﻿@model List<DraftMessageViewModel>
+@{
+    ViewData["Title"] = "Taslaklar";
+}
+
+<div class="inbox-container">
+
+    <div class="inbox-header">
+        <div>
+            <h1 class="inbox-title">
+                Taslaklar
+                <span class="inbox-stat">@Model.Count mesaj</span>
+            </h1>
+            <p class="inbox-subtitle">Kaydedilmiş taslaklarınızı görüntüleyin.</p>
+        </div>
+        <span class="inbox-updated"><i class="bi bi-arrow-repeat me-1"></i>Son eşitleme: bugün @DateTime.Now.ToString("HH:mm")</span>
+    </div>
+
+    <div class="inbox-filter-bar">
+        <div class="inbox-filters">
+            <a asp-controller="Drafts" asp-action="Drafts" class="inbox-filter active">Tümü <span class="filter-count">@Model.Count</span></a>
+        </div>
+        <div class="inbox-search">
+            <i class="bi bi-search"></i>
+            <input type="search" placeholder="Konuda ara" />
+        </div>
+    </div>
+
+    <section class="inbox-panel">
+        <div class="inbox-toolbar">
+            <input class="form-check-input" type="checkbox" />
+            <span class="toolbar-divider"></span>
+            <button type="button" class="icon-btn" title="Sil"><i class="bi bi-trash3"></i></button>
+            <span class="toolbar-divider"></span>
+            <a asp-controller="Drafts" asp-action="Drafts" class="icon-btn" title="Yenile"><i class="bi bi-arrow-clockwise"></i></a>
+            <div class="toolbar-pagination">
+                <span>1–@Model.Count / @Model.Count</span>
+            </div>
+        </div>
+
+        <ul class="mail-list">
+            @if (!Model.Any())
+            {
+                <li class="mail-empty">
+                    <i class="bi bi-file-earmark-text" style="font-size:28px; display:block; margin-bottom:10px; color:#CFC9BD;"></i>
+                    <strong style="display:block; margin-bottom:2px; color:var(--text-2); font-weight:600;">Taslak bulunamadı</strong>
+                    Henüz kaydedilmiş taslak yok.
+                </li>
+            }
+            else
+            {
+                @foreach (var msg in Model)
+                {
+                    <a asp-controller="Message" asp-action="Compose" asp-route-id="@msg.MessageId" class="mail-item">
+                        <label class="mail-select"><input type="checkbox" onclick="event.stopPropagation()" /></label>
+                        <span class="mail-avatar avatar-sand"><i class="bi bi-file-earmark-text"></i></span>
+                        <span class="mail-sender">Taslak</span>
+                        <span class="mail-body">
+                            <span class="mail-subject">@(string.IsNullOrEmpty(msg.Subject) ? "(Konu yok)" : msg.Subject)</span>
+                            <span class="mail-preview">@msg.Preview</span>
+                        </span>
+                        <span class="mail-date">@msg.SavedDate.ToString("d MMM")</span>
+                        <button type="button" class="icon-btn" title="Sil"
+                                onclick="event.preventDefault(); event.stopPropagation(); deleteDraft(@msg.MessageId, this);">
+                            <i class="bi bi-trash3"></i>
+                        </button>
+                    </a>
+                }
+            }
+        </ul>
+
+        <div class="inbox-footer">
+            <span>Bu klasörde @Model.Count taslak bulunuyor.</span>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script>
+        function deleteDraft(id, btn) {
+            if (!confirm('Bu taslağı silmek istediğinize emin misiniz?')) return;
+
+            fetch('@Url.Action("DeleteDraft", "Drafts")/' + id, { method: 'POST' })
+                .then(function (res) {
+                    if (res.ok) {
+                        var row = btn.closest('.mail-item');
+                        if (row) row.remove();
+                        showToast('Taslak silindi.', 'success');
+                    } else {
+                        showToast('Taslak silinirken bir hata oluştu.', 'error');
+                    }
+                });
+        }
+
+        function showToast(message, type) {
+            var toast = document.createElement('div');
+            toast.className = 'app-toast app-toast-' + type;
+            toast.innerHTML = '<i class="bi bi-' + (type === 'success' ? 'check-circle-fill' : 'x-circle-fill') + '"></i><span>' + message + '</span>';
+            document.body.appendChild(toast);
+            setTimeout(function () { toast.remove(); }, 3000);
+        }
+    </script>
+}
